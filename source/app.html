@@ -26,6 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
+  --hh:61px;
   --bg:#0b0f17; --bg2:#0f1520; --card:#141b28; --card2:#1a2333; --line:#263146; --line2:#1e2738;
   --ink:#ece8dd; --ink2:#b4b9c4; --mute:#7f8899;
   --gold:#d9ad45; --gold2:#f3d27a; --golddim:rgba(217,173,69,.14);
@@ -140,7 +141,19 @@ section{padding:44px 0 8px}
 .tbl tr.cut td{border-bottom:1px dashed var(--line)}
 .rk{font-family:"Bebas Neue";font-size:22px;line-height:1;display:inline-block;min-width:28px;color:var(--ink2)}
 .rk.g{color:var(--gold2)} .rk.s{color:var(--silver)} .rk.b{color:var(--bronze)}
-.scroll{overflow-x:auto}
+.scroll{overflow:visible}
+.tbl thead th{position:sticky;top:var(--hh);z-index:3;border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
+.card.scroll>table:first-child thead th:first-child{border-top-left-radius:calc(var(--r) - 1px)}
+.card.scroll>table:first-child thead th:last-child{border-top-right-radius:calc(var(--r) - 1px)}
+.sm-only{display:none}
+.mgr-sub{font-size:12px;margin-top:2px;color:var(--ink2)}
+.nw{white-space:nowrap}
+@media (max-width:1000px){
+  .xscroll{overflow:auto;overscroll-behavior-x:contain;max-height:calc(100dvh - var(--hh) - 24px)}
+  .xscroll .tbl thead th{top:0}
+  .xscroll .tbl td:first-child,.xscroll .tbl th:first-child{position:sticky;left:0;z-index:2;background:var(--card);box-shadow:inset -1px 0 0 var(--line2)}
+  .xscroll .tbl thead th:first-child{z-index:4;box-shadow:inset -1px 0 0 var(--line2),inset 0 -1px 0 var(--line)}
+}
 .bar{height:8px;border-radius:4px;background:var(--gold);display:inline-block;vertical-align:middle}
 .bartrack{display:flex;align-items:center;gap:8px;min-width:120px}
 /* superlatives */
@@ -263,6 +276,14 @@ footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 40px;col
   .wait .facts{grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 12px} .wait .f b{font-size:28px}
   .dots{gap:4px} .dot{width:calc((100% - 24px)/7)} .dot i{width:100%;height:38px;font-size:19px}
   .tbl{font-size:13px} .tbl th,.tbl td{padding:9px 8px}
+  :root{--hh:55px}
+  .sm-only{display:block} .hide-sm-cell{display:none}
+  .tbl td b{overflow-wrap:anywhere}
+  .tbl td.n,.tbl td.n b{overflow-wrap:normal;white-space:nowrap}
+  .sm-only.filters{display:flex} .vtog{margin:0 0 10px}
+  .mtbl[data-v=a] .cg-b,.mtbl[data-v=b] .cg-a{display:none}
+  .mtbl th{white-space:normal}
+  .xscroll{max-height:calc(100dvh - var(--hh) - 96px - env(safe-area-inset-bottom))}
   .rk{font-size:20px;min-width:20px}
   .hide-sm{display:none}
   .shead{padding:16px;gap:14px} .shead h2{font-size:44px}
@@ -457,8 +478,8 @@ function seasonPage(year){
     $('#app').innerHTML = `<div class="wrap"><section>${tabs}
       <div class="card shead"><div><div class="eyebrow">Yahoo · ${esc(live.league)}</div><h2 class="disp">2026 Season</h2><p class="ink2" style="margin:8px 0 0">In progress, standings ${esc(live.asOf)}. Top 6 make the playoffs. Someone new could be on the wall soon.</p></div>
       <div class="podium">${live.standings.slice(0,3).map((r,i)=>`<div class="pod"><div class="pl" style="color:var(--act)">${ord(i+1)} now</div><div class="tm">${esc(r.team)}</div><div class="mg">${mlink(r.manager)} · ${r.w}-${r.l}</div></div>`).join('')}</div></div>
-      <div class="card scroll" style="margin-top:14px"><table class="tbl"><thead><tr><th>Rank</th><th>Team</th><th>Manager</th><th class="n">Record</th><th class="n">Points for</th><th class="hide-sm">Rings</th></tr></thead>
-      <tbody>${live.standings.map(r=>{const m=M[r.manager];return `<tr class="${r.rank===6?'cut':''}"><td><span class="rk">${r.rank}</span></td><td><b>${esc(r.team)}</b></td><td>${mlink(r.manager)}</td><td class="n">${r.w}-${r.l}</td><td class="n">${r.pf.toFixed(2)}</td><td class="hide-sm">${m&&m.titles.length?'🏆'.repeat(m.titles.length):'<span class="muted">–</span>'}</td></tr>`}).join('')}</tbody></table>
+      <div class="card scroll" style="margin-top:14px"><table class="tbl"><thead><tr><th>Rank</th><th>Team</th><th class="hide-sm-cell">Manager</th><th class="n">Record</th><th class="n">Points</th><th class="hide-sm">Rings</th></tr></thead>
+      <tbody>${live.standings.map(r=>{const m=M[r.manager];return `<tr class="${r.rank===6?'cut':''}"><td><span class="rk">${r.rank}</span></td><td><b>${esc(r.team)}</b><div class="sm-only mgr-sub">${mlink(r.manager)}</div></td><td class="hide-sm-cell">${mlink(r.manager)}</td><td class="n nw">${r.w}-${r.l}</td><td class="n">${r.pf.toFixed(2)}</td><td class="hide-sm">${m&&m.titles.length?'🏆'.repeat(m.titles.length):'<span class="muted">–</span>'}</td></tr>`}).join('')}</tbody></table>
       <div class="note">Dashed line = playoff cut (top 6).</div></div>
     </section></div>`;
     return;
@@ -485,10 +506,10 @@ function seasonPage(year){
       <div class="podium">${pod.map((r,i)=>`<div class="pod ${['g','s','b'][i]}"><div class="pl">${['Champion','Runner-up','3rd place'][i]}</div><div class="tm">${esc(r.team)}</div><div class="mg">${r.manager?mlink(r.manager):'Unknown'} · ${r.w}-${r.l}</div></div>`).join('')}</div>
     </div>
     <div class="subtabs" id="stabs"><button class="on" data-t="st">Final standings</button>${weeks.length?'<button data-t="po">Playoff bracket</button>':''}</div>
-    <div id="pane-st" class="card scroll"><table class="tbl"><thead><tr><th>Final</th><th>Team</th><th>Manager</th><th class="n">Record</th>${hasPF?'<th class="n">Points for</th><th class="n hide-sm">Points against</th>':''}<th class="n hide-sm">Seed</th></tr></thead>
+    <div id="pane-st" class="card scroll"><table class="tbl"><thead><tr><th>Final</th><th>Team</th><th class="hide-sm-cell">Manager</th><th class="n">Record</th>${hasPF?'<th class="n">Points</th><th class="n hide-sm">Points against</th>':''}<th class="n hide-sm">Seed</th></tr></thead>
       <tbody>${st.map(r=>`<tr class="${r.rank===1?'p1':''} ${r.rank===nPlay?'cut':''}"><td><span class="rk ${r.rank===1?'g':r.rank===2?'s':r.rank===3?'b':''}">${r.rank}</span></td>
-        <td><b>${esc(r.team)}</b></td><td>${r.manager?mlink(r.manager)+(M[r.manager]&&!M[r.manager].current?' <span class="tag leg">Legend</span>':''):(year===2012?'<span class="muted">Unknown</span>':'<span class="muted">Hidden</span>')}</td>
-        <td class="n">${r.w}-${r.l}${r.t?'-'+r.t:''}</td>${hasPF?`<td class="n">${r.pf.toFixed(2)}</td><td class="n hide-sm">${r.pa.toFixed(2)}</td>`:''}<td class="n hide-sm">${r.seed?'#'+r.seed:(r.playoff?'✓':'–')}</td></tr>`).join('')}</tbody></table>
+        <td><b>${esc(r.team)}</b><div class="sm-only mgr-sub">${r.manager?mlink(r.manager):'<span class="muted">Unknown</span>'}</div></td><td class="hide-sm-cell">${r.manager?mlink(r.manager)+(M[r.manager]&&!M[r.manager].current?' <span class="tag leg">Legend</span>':''):(year===2012?'<span class="muted">Unknown</span>':'<span class="muted">Hidden</span>')}</td>
+        <td class="n nw">${r.w}-${r.l}${r.t?'-'+r.t:''}</td>${hasPF?`<td class="n">${r.pf.toFixed(2)}</td><td class="n hide-sm">${r.pa.toFixed(2)}</td>`:''}<td class="n hide-sm">${r.seed?'#'+r.seed:(r.playoff?'✓':'–')}</td></tr>`).join('')}</tbody></table>
       <div class="note">${s.note?esc(s.note)+' ':''}Dashed line = last playoff spot. Ranks are final finishes after the playoffs and placement games.</div></div>
     <div id="pane-po" class="card" style="display:none">${bracketHTML}${year===2012?'<div class="note">ESPN emails show who won each 2012 playoff round, but the scores spanned several weeks, so only winners are shown.</div>':''}</div>
   </section></div>`;
@@ -499,9 +520,10 @@ function seasonPage(year){
 }
 
 /* ---------------- MANAGERS ---------------- */
-let mgrFilter='all', mgrSort={k:'hof',d:-1};
+let mgrFilter='all', mgrSort={k:'hof',d:-1}, mgrView='a';
 function managersPage(){
-  const cols=[['name','Manager',0],['status','',0],['hof','HOF pts',1],['titles','Titles',1],['runnerUps','2nd',1],['numSeasons','Seasons',1],['playoffs','Playoffs',1],['avgFinish','Avg finish',1],['winPct','Win %',1],['ppg','Pts / season',1]];
+  const cols=[['name','Manager',0,''],['status','',0,'hide-sm-cell'],['hof','HOF pts',1,'cg-a'],['titles','Titles',1,'cg-a'],['runnerUps','2nd',1,'cg-a'],['numSeasons','Seasons',1,'cg-a'],['playoffs','Playoffs',1,'cg-b'],['avgFinish','Avg finish',1,'cg-b'],['winPct','Win %',1,'cg-b'],['ppg','Pts / season',1,'cg-b']];
+  const cc=k=>cols.find(c=>c[0]===k)[3];
   const val=(m,k)=>k==='titles'||k==='runnerUps'?m[k].length:k==='status'?(m.current?1:0):m[k];
   let list=D.managers.filter(m=>m.numSeasons||m.current);
   if(mgrFilter==='cur') list=list.filter(m=>m.current); if(mgrFilter==='former') list=list.filter(m=>!m.current);
@@ -509,12 +531,14 @@ function managersPage(){
   $('#app').innerHTML=`<div class="wrap"><section>
     <div class="sh"><div><h2 class="disp">Managers</h2><p>Career stats for everyone who has played since 2012. Click a column to sort, or a row to open a manager's profile.</p></div>
     <div class="filters" id="mf"><button data-f="all">All</button><button data-f="cur">Current</button><button data-f="former">Legends</button></div></div>
-    <div class="card scroll"><table class="tbl"><thead><tr>${cols.map(c=>`<th class="s ${c[2]?'n':''} ${mgrSort.k===c[0]?'sorted':''}" data-k="${c[0]}">${c[1]}${mgrSort.k===c[0]?(mgrSort.d<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
-    <tbody>${list.map(m=>`<tr class="click" onclick="location.hash='#/manager/${encodeURIComponent(m.name)}'"><td><b>${esc(m.name)}</b></td><td>${m.rookie?'<span class="tag act">Rookie</span>':statusTag(m)}</td>
-      <td class="n"><b>${m.hof}</b></td><td class="n">${m.titles.length?'🏆'.repeat(m.titles.length):'–'}</td><td class="n">${m.runnerUps.length||'–'}</td><td class="n">${m.numSeasons}</td><td class="n">${m.playoffs}</td>
-      <td class="n">${m.avgFinish??'–'}</td><td class="n">${m.winPct!=null?(m.winPct*100).toFixed(1)+'%':'–'}</td><td class="n">${m.ppg?m.ppg.toLocaleString(undefined,{maximumFractionDigits:0}):'–'}</td></tr>`).join('')}</tbody></table></div>
+    <div class="filters sm-only vtog" id="mv"><button data-v="a">Rings</button><button data-v="b">Stats</button></div>
+    <div class="card scroll"><table class="tbl mtbl" data-v="${mgrView}"><thead><tr>${cols.map(c=>`<th class="s ${c[2]?'n':''} ${c[3]} ${mgrSort.k===c[0]?'sorted':''}" data-k="${c[0]}">${c[1]}${mgrSort.k===c[0]?(mgrSort.d<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
+    <tbody>${list.map(m=>`<tr class="click" onclick="location.hash='#/manager/${encodeURIComponent(m.name)}'"><td><b>${esc(m.name)}</b></td><td class="hide-sm-cell">${m.rookie?'<span class="tag act">Rookie</span>':statusTag(m)}</td>
+      <td class="n cg-a"><b>${m.hof}</b></td><td class="n nw cg-a">${m.titles.length?'🏆'.repeat(m.titles.length):'–'}</td><td class="n cg-a">${m.runnerUps.length||'–'}</td><td class="n cg-a">${m.numSeasons}</td><td class="n cg-b">${m.playoffs}</td>
+      <td class="n cg-b">${m.avgFinish??'–'}</td><td class="n cg-b">${m.winPct!=null?(m.winPct*100).toFixed(1)+'%':'–'}</td><td class="n cg-b">${m.ppg?m.ppg.toLocaleString(undefined,{maximumFractionDigits:0}):'–'}</td></tr>`).join('')}</tbody></table></div>
     <p class="method">HOF points: 15 for a title, 10 for 2nd, 7 for 3rd, 5 for 4th, 3 for 5th and 2 for 6th. Avg finish is the average final placing. Points per season counts Yahoo seasons only, since the 2012 ESPN emails didn't include points.</p>
   </section></div>`;
+  document.querySelectorAll('#mv button').forEach(b=>{b.classList.toggle('on',b.dataset.v===mgrView); b.onclick=()=>{mgrView=b.dataset.v; document.querySelector('.mtbl').dataset.v=mgrView; document.querySelectorAll('#mv button').forEach(x=>x.classList.toggle('on',x===b));};});
   document.querySelectorAll('#mf button').forEach(b=>{b.classList.toggle('on',b.dataset.f===mgrFilter); b.onclick=()=>{mgrFilter=b.dataset.f; managersPage();}});
   document.querySelectorAll('th.s').forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(mgrSort.k===k) mgrSort.d*=-1; else mgrSort={k,d:(k==='name'||k==='avgFinish')?1:-1}; managersPage();});
 }

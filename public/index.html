@@ -112,7 +112,7 @@ section{padding:44px 0 8px}
 .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--line2);padding-top:10px}
 .kv div{font-size:11.5px;color:var(--mute)} .kv b{display:block;font-size:15px;color:var(--ink);font-weight:600}
 .now{font-size:12.5px;color:var(--ink2);background:var(--bg2);border-radius:8px;padding:6px 9px}
-.now b{color:var(--act)}
+.now b{color:var(--act)} .po-in{color:var(--act)}
 /* tables */
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
@@ -194,6 +194,7 @@ section{padding:44px 0 8px}
 .filters button.on{background:var(--gold);color:#14100a;border-color:var(--gold)}
 .method{font-size:13px;color:var(--mute);margin-top:10px}
 footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 40px;color:var(--mute);font-size:13px}
+.tabbar{display:none}
 @media (max-width:900px){
   .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(2,1fr)}
   .wait .facts{grid-template-columns:repeat(2,1fr)} .shead{grid-template-columns:1fr}
@@ -205,6 +206,60 @@ footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 40px;col
   .brand small{display:none} nav a{padding:7px 10px}
   .podium{grid-template-columns:1fr}
   .hide-sm{display:none}
+}
+
+@media (max-width:700px){
+  body{font-size:14.5px}
+  .wrap{padding:0 14px}
+  header nav{display:none}
+  .hbar{height:54px;justify-content:center}
+  .brand .disp{font-size:22px}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(11,15,23,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:11px;font-weight:600;padding:6px 0;border-radius:12px}
+  .tabbar a .ic{font-size:20px;line-height:1;filter:grayscale(1);opacity:.7}
+  .tabbar a.on{color:var(--gold2);background:var(--golddim)}
+  .tabbar a.on .ic{filter:none;opacity:1}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  footer{margin-top:36px;padding-bottom:20px}
+  .hero .wrap{padding-top:30px;padding-bottom:28px}
+  .hero h1{font-size:64px}
+  .lineage{font-size:11.5px;gap:5px}
+  .lineage .arr{display:none}
+  .lineage .chip{padding:3px 8px}
+  .stats{gap:8px;margin-top:20px}
+  .stat{padding:10px 6px} .stat b{font-size:32px} .stat span{font-size:11.5px}
+  section{padding:30px 0 4px}
+  .sh{margin-bottom:12px} .sh h2{font-size:32px} .sh p{font-size:13.5px}
+  .ringrow{grid-template-columns:1fr auto;grid-template-areas:"nm ct" "tr tr";row-gap:6px;padding:10px 14px}
+  .ringrow .nm{grid-area:nm} .ringrow .trophies{grid-area:tr} .ringrow .ct{grid-area:ct;font-size:26px}
+  .troph{font-size:12px;padding:2px 7px}
+  .g4,.g3,.g2{grid-template-columns:1fr}
+  .grid.g4.members{grid-template-columns:repeat(2,1fr);gap:10px}
+  .mem{padding:12px;gap:8px}
+  .mem .top{gap:9px} .av{width:38px;height:38px;font-size:19px}
+  .mem .nm{font-size:15.5px} .mem .sub{font-size:11.5px}
+  .kv{gap:4px} .kv div{font-size:10.5px} .kv b{font-size:14px}
+  .now{font-size:11.5px;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .po-in{display:none}
+  .champs{grid-template-columns:repeat(2,1fr);gap:10px}
+  .champ{padding:12px 12px 10px} .champ .yr{font-size:34px} .champ .yr small{display:none}
+  .champ .tm{font-size:13.5px;min-height:2.5em} .champ .who{font-size:12px;flex-wrap:wrap;gap:4px} .champ::after{font-size:20px;top:9px;right:10px}
+  .wait{padding:20px 16px} .wait .big{font-size:52px}
+  .wait .facts{grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 12px} .wait .f b{font-size:28px}
+  .dots{gap:4px} .dot{width:calc((100% - 24px)/7)} .dot i{width:100%;height:38px;font-size:19px}
+  .tbl{font-size:13px} .tbl th,.tbl td{padding:9px 8px}
+  .rk{font-size:20px;min-width:20px}
+  .hide-sm{display:none}
+  .shead{padding:16px;gap:14px} .shead h2{font-size:44px}
+  .podium{grid-template-columns:repeat(3,1fr);gap:6px}
+  .pod{padding:9px 6px} .pod .pl{font-size:17px} .pod .tm{font-size:12px} .pod .mg{font-size:11.5px}
+  .yeartabs{margin:0 -14px;padding:4px 14px 12px}
+  .bracket{display:flex !important;flex-direction:column-reverse;padding:12px;gap:4px}
+  .round{min-width:0}
+  .prof{padding:16px;grid-template-columns:auto 1fr;gap:14px} .prof .av{width:56px;height:56px;font-size:28px} .prof h2{font-size:40px}
+  .prof .now{grid-column:1/-1}
+  .bigkv{grid-template-columns:repeat(3,1fr);gap:8px} .bigkv .f{padding:10px} .bigkv .f b{font-size:26px}
+  .sup .v{font-size:30px} .sup .w{font-size:17px}
 }
 </style>
 </head>
@@ -219,6 +274,12 @@ footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 40px;col
   </nav>
 </div></header>
 <main id="app"></main>
+<nav class="tabbar" id="tabbar">
+  <a href="#/" data-r="home"><span class="ic">🏆</span>Hall of Fame</a>
+  <a href="#/seasons" data-r="seasons"><span class="ic">📅</span>Seasons</a>
+  <a href="#/managers" data-r="managers"><span class="ic">👥</span>Managers</a>
+  <a href="#/records" data-r="records"><span class="ic">📊</span>Records</a>
+</nav>
 <footer><div class="wrap">
   Built from the league's ESPN emails (2012) and Yahoo league pages (2013–2026).
   <span id="foot-note"></span>
@@ -248,7 +309,7 @@ const champs = D.seasons.slice().sort((a,b)=>a.year-b.year).map(s=>({year:s.year
 const hofRank = Object.fromEntries(D.managers.filter(m=>m.numSeasons).sort((a,b)=>b.hof-a.hof||b.titles.length-a.titles.length).map((m,i)=>[m.name,i+1]));
 document.getElementById('foot-note').textContent = D.unknownNote;
 
-function setNav(r){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));}
+function setNav(r){document.querySelectorAll('#nav a, #tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));}
 
 /* ---------------- HOME ---------------- */
 function home(){
@@ -281,7 +342,7 @@ function home(){
         <div><div class="nm">${esc(m.name)}</div><div class="sub">${m.numSeasons?`${m.numSeasons} season${m.numSeasons>1?'s':''} · since ${m.first}`:'First season'}</div></div></div>
       <div class="ringline">${rings}</div>
       <div class="kv"><div>Best<b>${m.best?ord(m.best):'–'}</b></div><div>Playoffs<b>${m.playoffs}</b></div><div>HOF rank<b>${hofRank[m.name]?'#'+hofRank[m.name]:'–'}</b></div></div>
-      ${lr?`<div class="now">2026: <b>${ord(lr.rank)}</b> · ${lr.w}-${lr.l}${lr.playoff?' · in playoff position':''}</div>`:''}
+      ${lr?`<div class="now">2026: <b style="color:${lr.playoff?'var(--act)':'var(--ink2)'}">${ord(lr.rank)}</b> · ${lr.w}-${lr.l}${lr.playoff?'<span class="po-in"> · playoff spot</span>':''}</div>`:''}
     </div>`;}).join('');
 
   // former
@@ -315,20 +376,24 @@ function home(){
 
   <div class="wrap">
   <section>
-    <div class="sh"><div><h2 class="disp">The Champions Wall</h2><p>Every title since 2012. Click a year for the full standings and playoff bracket.</p></div><a class="more" href="#/seasons">All seasons →</a></div>
-    <div class="grid champs">
-      <div class="card champ live" onclick="location.hash='#/season/2026'"><div class="yr disp">2026<small>In progress</small></div>
-        <div class="tm">The throne is open</div><div class="who"><span>${esc(live.standings[0].manager)} leads at ${live.standings[0].w}-${live.standings[0].l}</span><span class="tag act">Live</span></div></div>
-      ${champs.slice().reverse().map(c=>`<div class="card champ" onclick="location.hash='#/season/${c.year}'">
-        <div class="yr disp">${c.year}<small>${c.platform}</small></div>
-        <div class="tm">${esc(c.row.team)}</div>
-        <div class="who"><span>${c.row.manager?esc(c.row.manager):'<span class="muted">Unknown</span>'} · ${c.row.w}-${c.row.l}</span>${c.row.manager?statusTag(M[c.row.manager]):'<span class="tag mute">Hidden</span>'}</div></div>`).join('')}
-    </div>
+    <div class="sh"><div><h2 class="disp">Ring Count</h2><p>Most championships. Nguyen is the league's only three-time champ.</p></div></div>
+    <div class="card rings">${ringRows}</div>
   </section>
 
   <section>
-    <div class="sh"><div><h2 class="disp">Ring Count</h2><p>Most championships. Nguyen is the league's only three-time champ.</p></div></div>
-    <div class="card rings">${ringRows}</div>
+    <div class="sh"><div><h2 class="disp">All-Time Power Ranking</h2><p>Hall of Fame points reward where you finished each season: 🥇 15 · 🥈 10 · 🥉 7 · 4th 5 · 5th 3 · 6th 2.</p></div><a class="more" href="#/managers">See everyone →</a></div>
+    <div class="card scroll"><table class="tbl">
+      <thead><tr><th>#</th><th>Manager</th><th class="n">HOF pts</th><th class="hide-sm"></th><th class="n">Titles</th><th class="n hide-sm">Seasons</th><th class="n">Avg finish</th></tr></thead>
+      <tbody>${top10.map((m,i)=>`<tr class="click" onclick="location.hash='#/manager/${encodeURIComponent(m.name)}'"><td><span class="rk ${i===0?'g':i===1?'s':i===2?'b':''}">${i+1}</span></td>
+        <td><b>${esc(m.name)}</b> ${m.current?'':'<span class="tag leg">Legend</span>'}</td><td class="n"><b>${m.hof}</b></td>
+        <td class="hide-sm"><div class="bartrack"><span class="bar" style="width:${Math.round(140*m.hof/maxH)}px"></span></div></td>
+        <td class="n" style="white-space:nowrap">${m.titles.length?'🏆'.repeat(m.titles.length):'–'}</td><td class="n hide-sm">${m.numSeasons}</td><td class="n">${m.avgFinish}</td></tr>`).join('')}</tbody></table></div>
+    <p class="method">HP tops the list with 1 title, 4 runner-ups and 9 playoff trips in 11 seasons. Nguyen's three rings put him second.</p>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2 class="disp">Current Members</h2><p>The 12 managers in the 2026 Gridiron Throne, champions first. Tap anyone for their full career.</p></div><a class="more" href="#/managers">Full career stats →</a></div>
+    <div class="grid g4 members">${memCards}</div>
   </section>
 
   <section>
@@ -348,19 +413,15 @@ function home(){
   </section>
 
   <section>
-    <div class="sh"><div><h2 class="disp">Current Members</h2><p>The 12 managers in the 2026 Gridiron Throne, champions first.</p></div><a class="more" href="#/managers">Full career stats →</a></div>
-    <div class="grid g4">${memCards}</div>
-  </section>
-
-  <section>
-    <div class="sh"><div><h2 class="disp">All-Time Power Ranking</h2><p>Hall of Fame points reward where you finished each season: 🥇 15 · 🥈 10 · 🥉 7 · 4th 5 · 5th 3 · 6th 2.</p></div><a class="more" href="#/managers">See everyone →</a></div>
-    <div class="card scroll"><table class="tbl">
-      <thead><tr><th>#</th><th>Manager</th><th class="n">HOF pts</th><th class="hide-sm"></th><th class="n">Titles</th><th class="n hide-sm">Seasons</th><th class="n">Avg finish</th></tr></thead>
-      <tbody>${top10.map((m,i)=>`<tr class="click" onclick="location.hash='#/manager/${encodeURIComponent(m.name)}'"><td><span class="rk ${i===0?'g':i===1?'s':i===2?'b':''}">${i+1}</span></td>
-        <td><b>${esc(m.name)}</b> ${m.current?'':'<span class="tag leg">Legend</span>'}</td><td class="n"><b>${m.hof}</b></td>
-        <td class="hide-sm"><div class="bartrack"><span class="bar" style="width:${Math.round(140*m.hof/maxH)}px"></span></div></td>
-        <td class="n">${m.titles.length?'🏆'.repeat(m.titles.length):'–'}</td><td class="n hide-sm">${m.numSeasons}</td><td class="n">${m.avgFinish}</td></tr>`).join('')}</tbody></table></div>
-    <p class="method">HP tops the list with 1 title, 4 runner-ups and 9 playoff trips in 11 seasons. Nguyen's three rings put him second.</p>
+    <div class="sh"><div><h2 class="disp">The Champions Wall</h2><p>Every title since 2012. Tap a year for the full standings and playoff bracket.</p></div><a class="more" href="#/seasons">All seasons →</a></div>
+    <div class="grid champs">
+      <div class="card champ live" onclick="location.hash='#/season/2026'"><div class="yr disp">2026<small>In progress</small></div>
+        <div class="tm">The throne is open</div><div class="who"><span>${esc(live.standings[0].manager)} leads at ${live.standings[0].w}-${live.standings[0].l}</span><span class="tag act">Live</span></div></div>
+      ${champs.slice().reverse().map(c=>`<div class="card champ" onclick="location.hash='#/season/${c.year}'">
+        <div class="yr disp">${c.year}<small>${c.platform}</small></div>
+        <div class="tm">${esc(c.row.team)}</div>
+        <div class="who"><span>${c.row.manager?esc(c.row.manager):'<span class="muted">Unknown</span>'} · ${c.row.w}-${c.row.l}</span>${c.row.manager?statusTag(M[c.row.manager]):'<span class="tag mute">Hidden</span>'}</div></div>`).join('')}
+    </div>
   </section>
 
   <section>

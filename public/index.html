@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hall of Fame · The Gridiron Throne</title>
-<meta name="description" content="14 seasons of The Dark League Rises → The Gridiron Throne: champions, records, and legends.">
+<title>Mira Mesa Homiez · Hall of Fame</title>
+<meta name="description" content="Mira Mesa Homiez Hall of Fame: champions, records and legends since 2012.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🏆</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,7 +265,7 @@ footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 40px;col
 </head>
 <body>
 <header><div class="wrap hbar">
-  <a class="brand" href="#/"><span style="font-size:26px">🏆</span><div><div class="disp">The Gridiron Throne</div><small>Hall of Fame · est. 2012</small></div></a>
+  <a class="brand" href="#/"><span style="font-size:26px">🏆</span><div><div class="disp">Mira Mesa Homiez</div><small>Hall of Fame · est. 2012</small></div></a>
   <nav id="nav">
     <a href="#/" data-r="home">Hall of Fame</a>
     <a href="#/seasons" data-r="seasons">Seasons</a>
@@ -319,7 +319,7 @@ function home(){
   // ring counts
   const ringers = D.managers.filter(m=>m.titles.length).sort((a,b)=>b.titles.length-a.titles.length||a.titles[0]-b.titles[0]);
   const unknownTitles = champs.filter(c=>!c.row.manager);
-  const ringRows = ringers.map(m=>`<div class="ringrow"><div class="nm">${mlink(m.name)} ${m.current?'':'<span class="tag leg">Legend</span>'}</div>
+  const ringRows = ringers.map(m=>`<div class="ringrow"><div class="nm">${mlink(m.name)}</div>
     <div class="trophies">${m.titles.map(y=>`<span class="troph">🏆 ${y}</span>`).join('')}</div><div class="ct">${m.titles.length}</div></div>`).join('')
     + unknownTitles.map(c=>`<div class="ringrow"><div class="nm muted">Unknown manager</div><div class="trophies"><span class="troph">🏆 ${c.year}</span><span class="muted" style="font-size:12.5px;align-self:center">${esc(c.row.team)}, hidden on Yahoo</span></div><div class="ct">1</div></div>`).join('');
 
@@ -362,7 +362,7 @@ function home(){
 
   $('#app').innerHTML = `
   <div class="hero"><div class="wrap">
-    <div class="eyebrow">Est. 2012 · ESPN → Yahoo</div>
+    <div class="eyebrow">Mira Mesa Homiez · Est. 2012</div>
     <h1 class="disp">Hall of <span>Fame</span></h1>
     <div class="ink2">Fourteen seasons, nine league names and one friend group, still going.</div>
     <div class="lineage">${lineage.map((l,i)=>`${i?'<span class="arr">→</span>':''}<span class="chip"><b>${l[0]}</b> ${esc(l[1])}</span>`).join('')}</div>
@@ -392,7 +392,7 @@ function home(){
   </section>
 
   <section>
-    <div class="sh"><div><h2 class="disp">Current Members</h2><p>The 12 managers in the 2026 Gridiron Throne, champions first. Tap anyone for their full career.</p></div><a class="more" href="#/managers">Full career stats →</a></div>
+    <div class="sh"><div><h2 class="disp">Current Members</h2><p>The 12 managers in the 2026 season, champions first. Tap anyone for their full career.</p></div><a class="more" href="#/managers">Full career stats →</a></div>
     <div class="grid g4 members">${memCards}</div>
   </section>
 

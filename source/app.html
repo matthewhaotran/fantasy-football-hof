@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hall of Fame · The Gridiron Throne</title>
+<meta name="description" content="14 seasons of The Dark League Rises → The Gridiron Throne: champions, records, and legends.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🏆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f17; --bg2:#0f1520; --card:#141b28; --card2:#1a2333; --line:#263146; --line2:#1e2738;
+  --ink:#ece8dd; --ink2:#b4b9c4; --mute:#7f8899;
+  --gold:#d9ad45; --gold2:#f3d27a; --golddim:rgba(217,173,69,.14);
+  --silver:#c3cad6; --bronze:#c98a55;
+  --act:#5cc2b2; --actdim:rgba(92,194,178,.13);
+  --leg:#a796d8; --legdim:rgba(167,150,216,.14);
+  --red:#e0776b; --reddim:rgba(224,119,107,.13);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.disp{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em;font-weight:400}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+.hbar{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.brand .disp{font-size:24px;color:var(--gold2);line-height:1}
+.brand small{color:var(--mute);font-size:12px;display:block;margin-top:1px}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{text-decoration:none;color:var(--ink2);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--card)}
+nav a.on{color:#14100a;background:var(--gold)}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line2);
+  background:radial-gradient(1000px 420px at 50% -60px,rgba(217,173,69,.22),transparent 70%),linear-gradient(180deg,#101726,#0b0f17)}
+.hero .wrap{padding-top:56px;padding-bottom:44px;text-align:center}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(48px,9vw,104px);line-height:.92;margin:12px 0 6px;color:var(--ink)}
+.hero h1 span{color:var(--gold2)}
+.lineage{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin:18px auto 0;max-width:900px;color:var(--ink2);font-size:13px}
+.lineage .chip{border:1px solid var(--line);background:var(--bg2);padding:4px 10px;border-radius:999px}
+.lineage .arr{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:30px auto 0}
+.stat{background:rgba(20,27,40,.7);border:1px solid var(--line);border-radius:var(--r);padding:14px 10px}
+.stat b{display:block;font-family:"Bebas Neue";font-size:40px;line-height:1;color:var(--gold2);font-weight:400}
+.stat span{color:var(--ink2);font-size:12.5px}
+/* sections */
+section{padding:44px 0 8px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font-size:40px;margin:0;line-height:1}
+.sh p{margin:4px 0 0;color:var(--ink2);max-width:720px}
+.sh .more{color:var(--gold);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.tag.act{color:var(--act);background:var(--actdim)} .tag.leg{color:var(--leg);background:var(--legdim)}
+.tag.gold{color:var(--gold2);background:var(--golddim)} .tag.red{color:var(--red);background:var(--reddim)}
+.tag.mute{color:var(--mute);background:var(--card2)}
+.muted{color:var(--mute)} .ink2{color:var(--ink2)}
+.mlink{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(236,232,221,.35);cursor:pointer}
+.mlink:hover{color:var(--gold2);border-color:var(--gold2)}
+/* ring count */
+.rings{padding:8px 0}
+.ringrow{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line2)}
+.ringrow:last-child{border-bottom:0}
+.ringrow .nm{font-weight:600;display:flex;align-items:center;gap:8px}
+.trophies{display:flex;gap:6px;flex-wrap:wrap}
+.troph{display:inline-flex;align-items:center;gap:4px;background:var(--golddim);color:var(--gold2);border:1px solid rgba(217,173,69,.3);border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:600}
+.ringrow .ct{font-family:"Bebas Neue";font-size:30px;color:var(--gold2);text-align:right;line-height:1}
+/* champions wall */
+.champs{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.champ{position:relative;padding:16px 16px 14px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.champ:hover{transform:translateY(-2px);border-color:rgba(217,173,69,.5)}
+.champ .yr{font-family:"Bebas Neue";font-size:44px;line-height:.9;color:var(--gold2)}
+.champ .yr small{font-family:Inter;font-size:11px;color:var(--mute);letter-spacing:.08em;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+.champ .tm{font-weight:700;margin-top:8px;line-height:1.25;min-height:2.5em;overflow-wrap:anywhere}
+.champ .who{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;color:var(--ink2);font-size:13.5px}
+.champ::after{content:"🏆";position:absolute;right:12px;top:10px;font-size:26px;opacity:.85}
+.champ.live{border-style:dashed;border-color:rgba(92,194,178,.45);background:linear-gradient(180deg,rgba(92,194,178,.07),transparent)}
+.champ.live::after{content:"⏳"}
+/* charl */
+.wait{position:relative;overflow:hidden;padding:30px;border:1px solid rgba(224,119,107,.35);
+  background:radial-gradient(600px 260px at 100% 0,rgba(224,119,107,.16),transparent 70%),var(--card)}
+.wait .big{font-size:clamp(46px,7vw,82px);line-height:.9;margin:6px 0 10px}
+.wait .big em{font-style:normal;color:var(--red)}
+.wait .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 18px}
+.wait .f{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.wait .f b{display:block;font-family:"Bebas Neue";font-size:34px;font-weight:400;line-height:1;color:var(--ink)}
+.wait .f span{font-size:12.5px;color:var(--ink2)}
+.wait .quip{color:var(--ink2);max-width:780px;margin:0}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.dot{width:46px;text-align:center;font-size:11px;color:var(--mute)}
+.dot i{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:10px;background:var(--bg2);border:1px solid var(--line2);font-style:normal;font-family:"Bebas Neue";font-size:22px;color:var(--ink2);margin-bottom:3px}
+.dot.po i{border-color:rgba(217,173,69,.35);color:var(--gold2)}
+.dot.no i{opacity:.35}
+.also{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2);font-size:14px;color:var(--ink2)}
+/* members */
+.mem{padding:16px;cursor:pointer;transition:border-color .15s,transform .15s;display:flex;flex-direction:column;gap:10px}
+.mem:hover{border-color:rgba(217,173,69,.45);transform:translateY(-2px)}
+.mem .top{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue";font-size:22px;background:var(--card2);border:1px solid var(--line);color:var(--ink);flex:none}
+.av.champ1{background:linear-gradient(135deg,#f3d27a,#b8862b);color:#1b1306;border-color:transparent}
+.mem .nm{font-weight:700;font-size:17px;line-height:1.1}
+.mem .sub{font-size:12.5px;color:var(--mute)}
+.mem .ringline{min-height:26px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--line2);padding-top:10px}
+.kv div{font-size:11.5px;color:var(--mute)} .kv b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.now{font-size:12.5px;color:var(--ink2);background:var(--bg2);border-radius:8px;padding:6px 9px}
+.now b{color:var(--act)}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
+.tbl th.s{cursor:pointer;user-select:none} .tbl th.s:hover{color:var(--ink)} .tbl th.sorted{color:var(--gold2)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.click{cursor:pointer} .tbl tr.click:hover td{background:var(--card2)}
+.tbl tr.p1 td{background:rgba(217,173,69,.09)}
+.tbl tr.cut td{border-bottom:1px dashed var(--line)}
+.rk{font-family:"Bebas Neue";font-size:22px;line-height:1;display:inline-block;min-width:28px;color:var(--ink2)}
+.rk.g{color:var(--gold2)} .rk.s{color:var(--silver)} .rk.b{color:var(--bronze)}
+.scroll{overflow-x:auto}
+.bar{height:8px;border-radius:4px;background:var(--gold);display:inline-block;vertical-align:middle}
+.bartrack{display:flex;align-items:center;gap:8px;min-width:120px}
+/* superlatives */
+.sup{padding:18px;display:flex;flex-direction:column;gap:6px}
+.sup .t{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.sup .w{font-size:20px;font-weight:700}
+.sup .v{font-family:"Bebas Neue";font-size:36px;line-height:1;color:var(--gold2)}
+.sup .d{color:var(--ink2);font-size:13.5px}
+.sup ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:12.5px}
+/* legends */
+.legend{padding:16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.legend:hover{border-color:rgba(167,150,216,.45)}
+.legend .av{background:var(--legdim);color:var(--leg);border-color:rgba(167,150,216,.3)}
+.legend .nm{font-weight:700}
+.legend p{margin:3px 0 0;color:var(--ink2);font-size:13.5px}
+/* season page */
+.yeartabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:thin}
+.yeartabs a{flex:none;text-decoration:none;padding:7px 13px;border-radius:10px;border:1px solid var(--line);color:var(--ink2);font-weight:600;font-size:14px;background:var(--bg2)}
+.yeartabs a:hover{color:var(--ink);border-color:var(--mute)}
+.yeartabs a.on{background:var(--gold);color:#14100a;border-color:var(--gold)}
+.yeartabs a.live{border-color:rgba(92,194,178,.5);color:var(--act)}
+.yeartabs a.live.on{background:var(--act);color:#062019}
+.shead{padding:22px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+.shead h2{font-size:56px;margin:0;line-height:.9}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pod{border-radius:12px;padding:12px;background:var(--bg2);border:1px solid var(--line2);text-align:center}
+.pod .pl{font-family:"Bebas Neue";font-size:24px;line-height:1}
+.pod.g .pl{color:var(--gold2)} .pod.s .pl{color:var(--silver)} .pod.b .pl{color:var(--bronze)}
+.pod.g{border-color:rgba(217,173,69,.45);background:linear-gradient(180deg,rgba(217,173,69,.13),var(--bg2))}
+.pod .tm{font-weight:700;font-size:13.5px;margin-top:4px;line-height:1.25}
+.pod .mg{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.subtabs{display:flex;gap:6px;margin:18px 0 12px}
+.subtabs button{font:inherit;font-weight:600;font-size:14px;background:var(--bg2);border:1px solid var(--line);color:var(--ink2);padding:7px 14px;border-radius:999px;cursor:pointer}
+.subtabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bracket{display:grid;gap:18px;padding:18px;overflow-x:auto}
+.round{min-width:240px}
+.round h4{margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.game{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.game .gl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:7px 12px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between}
+.game.final{border-color:rgba(217,173,69,.5)} .game.final .gl{color:var(--gold)}
+.side{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:8px 12px}
+.side + .side{border-top:1px solid var(--line2)}
+.side .sd{font-size:11px;color:var(--mute);text-align:center}
+.side .st{line-height:1.2}
+.side .st b{font-weight:600;font-size:13.5px;display:block}
+.side .st span{font-size:12px;color:var(--mute)}
+.side .sc{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink2)}
+.side.win .st b,.side.win .sc{color:var(--ink)}
+.side.win .sc::after{content:" ✓";color:var(--act);font-size:12px}
+.side.lose{opacity:.62}
+.note{font-size:13px;color:var(--mute);padding:12px 16px;border-top:1px solid var(--line2)}
+/* manager profile */
+.prof{padding:24px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.prof .av{width:76px;height:76px;font-size:38px}
+.prof h2{font-size:52px;margin:0;line-height:.9}
+.bigkv{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.bigkv .f{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:12px}
+.bigkv .f b{display:block;font-family:"Bebas Neue";font-size:32px;line-height:1;font-weight:400;color:var(--gold2)}
+.bigkv .f span{font-size:12px;color:var(--ink2)}
+.chartbox{padding:18px 18px 10px;position:relative}
+.chartbox h3{margin:0 0 2px;font-size:15px}
+.tip{position:absolute;pointer-events:none;background:#0a0e15;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .1s;white-space:nowrap;z-index:5}
+.tip b{color:var(--gold2)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:13px;font-weight:600;background:var(--bg2);border:1px solid var(--line);color:var(--ink2);padding:6px 12px;border-radius:999px;cursor:pointer}
+.filters button.on{background:var(--gold);color:#14100a;border-color:var(--gold)}
+.method{font-size:13px;color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 40px;color:var(--mute);font-size:13px}
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(2,1fr)}
+  .wait .facts{grid-template-columns:repeat(2,1fr)} .shead{grid-template-columns:1fr}
+  .bigkv{grid-template-columns:repeat(3,1fr)} .prof{grid-template-columns:auto 1fr}
+}
+@media (max-width:600px){
+  .g4,.g3,.g2{grid-template-columns:1fr} .stats{grid-template-columns:repeat(2,1fr)}
+  .ringrow{grid-template-columns:100px 1fr 40px;padding:10px 12px}
+  .brand small{display:none} nav a{padding:7px 10px}
+  .podium{grid-template-columns:1fr}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hbar">
+  <a class="brand" href="#/"><span style="font-size:26px">🏆</span><div><div class="disp">The Gridiron Throne</div><small>Hall of Fame · est. 2012</small></div></a>
+  <nav id="nav">
+    <a href="#/" data-r="home">Hall of Fame</a>
+    <a href="#/seasons" data-r="seasons">Seasons</a>
+    <a href="#/managers" data-r="managers">Managers</a>
+    <a href="#/records" data-r="records">Records</a>
+  </nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+  Built from the league's ESPN emails (2012) and Yahoo league pages (2013–2026).
+  <span id="foot-note"></span>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script>
+const D = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seasons = D.seasons.slice().sort((a,b)=>b.year-a.year);
+const byYear = Object.fromEntries(D.seasons.map(s=>[s.year,s]));
+const M = Object.fromEntries(D.managers.map(m=>[m.name,m]));
+const live = D.live;
+const liveRow = n => live.standings.find(r=>r.manager===n);
+const ord = n => n + (['th','st','nd','rd'][((n%100-20)%10)]||['th','st','nd','rd'][n%100]||'th');
+const initials = n => n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+const mlink = n => n ? `<a class="mlink" href="#/manager/${encodeURIComponent(n)}">${esc(n)}</a>` : `<span class="muted">Unknown</span>`;
+const statusTag = m => m && m.current ? `<span class="tag act">Active</span>` : `<span class="tag leg">Legend</span>`;
+const champs = D.seasons.slice().sort((a,b)=>a.year-b.year).map(s=>({year:s.year,league:s.league,platform:s.platform,row:s.standings.find(r=>r.rank===1)}));
+const hofRank = Object.fromEntries(D.managers.filter(m=>m.numSeasons).sort((a,b)=>b.hof-a.hof||b.titles.length-a.titles.length).map((m,i)=>[m.name,i+1]));
+document.getElementById('foot-note').textContent = D.unknownNote;
+
+function setNav(r){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));}
+
+/* ---------------- HOME ---------------- */
+function home(){
+  const named = new Set(champs.map(c=>c.row.manager||'?'+c.year));
+  const iron = D.managers.filter(m=>m.numSeasons===D.seasons.length);
+  const lineage = [['2012','The Dark League Rises','ESPN'],['2013','Mira Mesa Homiez','Yahoo'],['2014','Turn Down For Watt'],['2015–16','Show Me Your TDs'],['2017','Sunday Funday'],['2018','Heroes of the Field'],['2019','What It Do Babyyy'],['2020–23','Quaranteam MVPPE'],['2024–','The Gridiron Throne']];
+  // ring counts
+  const ringers = D.managers.filter(m=>m.titles.length).sort((a,b)=>b.titles.length-a.titles.length||a.titles[0]-b.titles[0]);
+  const unknownTitles = champs.filter(c=>!c.row.manager);
+  const ringRows = ringers.map(m=>`<div class="ringrow"><div class="nm">${mlink(m.name)} ${m.current?'':'<span class="tag leg">Legend</span>'}</div>
+    <div class="trophies">${m.titles.map(y=>`<span class="troph">🏆 ${y}</span>`).join('')}</div><div class="ct">${m.titles.length}</div></div>`).join('')
+    + unknownTitles.map(c=>`<div class="ringrow"><div class="nm muted">Unknown manager</div><div class="trophies"><span class="troph">🏆 ${c.year}</span><span class="muted" style="font-size:12.5px;align-self:center">${esc(c.row.team)}, hidden on Yahoo</span></div><div class="ct">1</div></div>`).join('');
+
+  // charl
+  const ch = M['Charl'];
+  const chFin = ch.finishes;
+  const years = []; for(let y=2012;y<=2025;y++) years.push(y);
+  const chPlayoffs = ch.playoffs;
+  const f16 = byYear[2016].playoffs.find(g=>g.round==='Final');
+  const chLive = liveRow('Charl');
+  const ky = M['Ky'];
+
+  // current members
+  const cur = D.current.map(n=>M[n]).sort((a,b)=>(b.titles.length-a.titles.length)||(b.hof-a.hof));
+  const memCards = cur.map(m=>{
+    const lr = liveRow(m.name);
+    const rings = m.titles.length ? m.titles.map(y=>`<span class="troph">🏆 ${y}</span>`).join('') : (m.rookie ? `<span class="tag act">Rookie · 2026</span>` : `<span class="tag mute">Still chasing</span>`);
+    return `<div class="card mem" onclick="location.hash='#/manager/${encodeURIComponent(m.name)}'">
+      <div class="top"><div class="av ${m.titles.length?'champ1':''}">${initials(m.name)}</div>
+        <div><div class="nm">${esc(m.name)}</div><div class="sub">${m.numSeasons?`${m.numSeasons} season${m.numSeasons>1?'s':''} · since ${m.first}`:'First season'}</div></div></div>
+      <div class="ringline">${rings}</div>
+      <div class="kv"><div>Best<b>${m.best?ord(m.best):'–'}</b></div><div>Playoffs<b>${m.playoffs}</b></div><div>HOF rank<b>${hofRank[m.name]?'#'+hofRank[m.name]:'–'}</b></div></div>
+      ${lr?`<div class="now">2026: <b>${ord(lr.rank)}</b> · ${lr.w}-${lr.l}${lr.playoff?' · in playoff position':''}</div>`:''}
+    </div>`;}).join('');
+
+  // former
+  const former = D.managers.filter(m=>!m.current).sort((a,b)=>b.hof-a.hof);
+  const legendBlurb = m => {
+    if(m.titles.length>1) return `${m.titles.length}× champion (${m.titles.join(', ')}). Never finished below ${ord(Math.max(...m.finishes.map(f=>f.rank)))}.`;
+    if(m.titles.length) return `Champion in ${m.titles[0]}. ${m.numSeasons} season${m.numSeasons>1?'s':''}, ${m.playoffs} playoff trip${m.playoffs!==1?'s':''}.`;
+    if(m.runnerUps.length) return `Runner-up in ${m.runnerUps.join(' & ')}. ${m.numSeasons} seasons, avg finish ${m.avgFinish}.`;
+    return `${m.numSeasons} season${m.numSeasons>1?'s':''} (${m.first}${m.last!==m.first?'–'+m.last:''}). Best finish: ${ord(m.best)}.`;
+  };
+  const legendCards = former.map(m=>`<div class="card legend" onclick="location.hash='#/manager/${encodeURIComponent(m.name)}'">
+     <div class="av">${initials(m.name)}</div><div><div class="nm">${esc(m.name)} ${m.titles.map(()=> '🏆').join('')}</div><p>${legendBlurb(m)}</p></div></div>`).join('');
+
+  const top10 = D.managers.filter(m=>m.numSeasons).slice().sort((a,b)=>b.hof-a.hof).slice(0,10);
+  const maxH = top10[0].hof;
+  const sup4 = ['Always the bridesmaid','Cinderella run','Heartbreak Hotel','Worst to first'].map(t=>D.superlatives.find(s=>s.title===t));
+
+  $('#app').innerHTML = `
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">Est. 2012 · ESPN → Yahoo</div>
+    <h1 class="disp">Hall of <span>Fame</span></h1>
+    <div class="ink2">Fourteen seasons, nine league names and one friend group, still going.</div>
+    <div class="lineage">${lineage.map((l,i)=>`${i?'<span class="arr">→</span>':''}<span class="chip"><b>${l[0]}</b> ${esc(l[1])}</span>`).join('')}</div>
+    <div class="stats">
+      <div class="stat"><b>${D.seasons.length}</b><span>completed seasons</span></div>
+      <div class="stat"><b>${named.size}</b><span>different champions</span></div>
+      <div class="stat"><b>${D.managers.filter(m=>m.numSeasons).length}</b><span>managers all-time</span></div>
+      <div class="stat"><b>${iron.length}</b><span>never missed a season</span></div>
+    </div>
+  </div></div>
+
+  <div class="wrap">
+  <section>
+    <div class="sh"><div><h2 class="disp">The Champions Wall</h2><p>Every title since 2012. Click a year for the full standings and playoff bracket.</p></div><a class="more" href="#/seasons">All seasons →</a></div>
+    <div class="grid champs">
+      <div class="card champ live" onclick="location.hash='#/season/2026'"><div class="yr disp">2026<small>In progress</small></div>
+        <div class="tm">The throne is open</div><div class="who"><span>${esc(live.standings[0].manager)} leads at ${live.standings[0].w}-${live.standings[0].l}</span><span class="tag act">Live</span></div></div>
+      ${champs.slice().reverse().map(c=>`<div class="card champ" onclick="location.hash='#/season/${c.year}'">
+        <div class="yr disp">${c.year}<small>${c.platform}</small></div>
+        <div class="tm">${esc(c.row.team)}</div>
+        <div class="who"><span>${c.row.manager?esc(c.row.manager):'<span class="muted">Unknown</span>'} · ${c.row.w}-${c.row.l}</span>${c.row.manager?statusTag(M[c.row.manager]):'<span class="tag mute">Hidden</span>'}</div></div>`).join('')}
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2 class="disp">Ring Count</h2><p>Most championships. Nguyen is the league's only three-time champ.</p></div></div>
+    <div class="card rings">${ringRows}</div>
+  </section>
+
+  <section>
+    <div class="card wait">
+      <div class="eyebrow" style="color:var(--red)">⏳ The Longest Wait</div>
+      <div class="big disp">Charl: <em>0</em> rings</div>
+      <p class="quip">An original member from the first ESPN draft in 2012, Charl has played ${ch.numSeasons} seasons without a title, the longest active wait in the league. The closest call came in 2016, when he reached the championship and lost to Joyce, <b>${f16.a.score.toFixed(2)}–${f16.b.score.toFixed(2)}</b>. He also holds the record for the most points scored against one team in a season (${D.superlatives.find(s=>s.title==='Unluckiest schedule').stat.replace(' against','')} in 2018), so the football gods may have a grudge.</p>
+      <div class="facts">
+        <div class="f"><b>${ch.numSeasons}</b><span>seasons since 2012</span></div>
+        <div class="f"><b>0</b><span>championships</span></div>
+        <div class="f"><b>${chPlayoffs}</b><span>playoff trips</span></div>
+        <div class="f"><b>${ord(ch.best)}</b><span>best finish (2016)</span></div>
+      </div>
+      <div class="dots">${years.map(y=>{const f=chFin.find(x=>x.year===y);return `<div class="dot ${!f?'no':(f.rank<=(byYear[y].standings.filter(r=>r.playoff).length)?'po':'')}" title="${f?esc(f.team):'Did not play / hidden'}"><i>${f?f.rank:'–'}</i>${String(y).slice(2)}</div>`}).join('')}</div>
+      <div class="also">2026 update: currently <b>${ord(chLive.rank)}</b> at ${chLive.w}-${chLive.l}. The wait continues. &nbsp;·&nbsp; Also waiting: ${mlink('Ky')}, 0 for ${ky.numSeasons} with two runner-up finishes (${ky.runnerUps.join(', ')}).</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2 class="disp">Current Members</h2><p>The 12 managers in the 2026 Gridiron Throne, champions first.</p></div><a class="more" href="#/managers">Full career stats →</a></div>
+    <div class="grid g4">${memCards}</div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2 class="disp">All-Time Power Ranking</h2><p>Hall of Fame points reward where you finished each season: 🥇 15 · 🥈 10 · 🥉 7 · 4th 5 · 5th 3 · 6th 2.</p></div><a class="more" href="#/managers">See everyone →</a></div>
+    <div class="card scroll"><table class="tbl">
+      <thead><tr><th>#</th><th>Manager</th><th class="n">HOF pts</th><th class="hide-sm"></th><th class="n">Titles</th><th class="n hide-sm">Seasons</th><th class="n">Avg finish</th></tr></thead>
+      <tbody>${top10.map((m,i)=>`<tr class="click" onclick="location.hash='#/manager/${encodeURIComponent(m.name)}'"><td><span class="rk ${i===0?'g':i===1?'s':i===2?'b':''}">${i+1}</span></td>
+        <td><b>${esc(m.name)}</b> ${m.current?'':'<span class="tag leg">Legend</span>'}</td><td class="n"><b>${m.hof}</b></td>
+        <td class="hide-sm"><div class="bartrack"><span class="bar" style="width:${Math.round(140*m.hof/maxH)}px"></span></div></td>
+        <td class="n">${m.titles.length?'🏆'.repeat(m.titles.length):'–'}</td><td class="n hide-sm">${m.numSeasons}</td><td class="n">${m.avgFinish}</td></tr>`).join('')}</tbody></table></div>
+    <p class="method">HP tops the list with 1 title, 4 runner-ups and 9 playoff trips in 11 seasons. Nguyen's three rings put him second.</p>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2 class="disp">Superlatives</h2><p>The moments that live in the group chat forever.</p></div><a class="more" href="#/records">All records →</a></div>
+    <div class="grid g4">${sup4.map(supCard).join('')}</div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2 class="disp">Legends of the League</h2><p>Former managers who helped build the throne, led by Joyce, a two-time champion and the league's first winner.</p></div></div>
+    <div class="grid g3">${legendCards}</div>
+  </section>
+  </div>`;
+}
+function supCard(s){
+  return `<div class="card sup"><div class="t">${esc(s.title)}</div><div class="v">${esc(s.stat)}</div>
+    <div class="w">${s.who.includes('·')?esc(s.who):mlink(s.who)}</div><div class="d">${esc(s.detail)}</div>
+    ${s.also&&s.also.length?`<ul>${s.also.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}</div>`;
+}
+
+/* ---------------- SEASONS ---------------- */
+function seasonPage(year){
+  year = +year || 2026;
+  const tabs = `<div class="yeartabs"><a class="live ${year===2026?'on':''}" href="#/season/2026">2026 · Live</a>${seasons.map(s=>`<a class="${s.year===year?'on':''}" href="#/season/${s.year}">${s.year}</a>`).join('')}</div>`;
+  if(year===2026){
+    $('#app').innerHTML = `<div class="wrap"><section>${tabs}
+      <div class="card shead"><div><div class="eyebrow">Yahoo · ${esc(live.league)}</div><h2 class="disp">2026 Season</h2><p class="ink2" style="margin:8px 0 0">In progress, standings ${esc(live.asOf)}. Top 6 make the playoffs. Someone new could be on the wall soon.</p></div>
+      <div class="podium">${live.standings.slice(0,3).map((r,i)=>`<div class="pod"><div class="pl" style="color:var(--act)">${ord(i+1)} now</div><div class="tm">${esc(r.team)}</div><div class="mg">${mlink(r.manager)} · ${r.w}-${r.l}</div></div>`).join('')}</div></div>
+      <div class="card scroll" style="margin-top:14px"><table class="tbl"><thead><tr><th>Rank</th><th>Team</th><th>Manager</th><th class="n">Record</th><th class="n">Points for</th><th class="hide-sm">Rings</th></tr></thead>
+      <tbody>${live.standings.map(r=>{const m=M[r.manager];return `<tr class="${r.rank===6?'cut':''}"><td><span class="rk">${r.rank}</span></td><td><b>${esc(r.team)}</b></td><td>${mlink(r.manager)}</td><td class="n">${r.w}-${r.l}</td><td class="n">${r.pf.toFixed(2)}</td><td class="hide-sm">${m&&m.titles.length?'🏆'.repeat(m.titles.length):'<span class="muted">–</span>'}</td></tr>`}).join('')}</tbody></table>
+      <div class="note">Dashed line = playoff cut (top 6).</div></div>
+    </section></div>`;
+    return;
+  }
+  const s = byYear[year];
+  const st = s.standings.slice().sort((a,b)=>a.rank-b.rank);
+  const pod = st.slice(0,3);
+  const nPlay = st.filter(r=>r.playoff).length;
+  const teamMgr = Object.fromEntries(st.map(r=>[r.team,r.manager]));
+  const seedOf = Object.fromEntries(st.map(r=>[r.team,r.seed]));
+  const hasPF = st[0].pf!=null;
+  // bracket by week
+  const weeks = []; s.playoffs.forEach(g=>{let w=weeks.find(x=>x.week===g.week); if(!w){w={week:g.week,games:[]};weeks.push(w)} w.games.push(g)});
+  const roundName = w => { const t=w.games.map(g=>g.round); return t.includes('Final')?'Championship week':t.includes('Semifinal')?'Semifinals':'Quarterfinals'; };
+  const side = (sd,isFinal) => `<div class="side ${sd.win?'win':'lose'}"><div class="sd">${sd.seed?'#'+sd.seed:''}</div><div class="st"><b>${esc(sd.team)}</b><span>${sd.manager?esc(sd.manager):'Unknown'}</span></div><div class="sc">${sd.score!=null?sd.score.toFixed(2):(sd.win?'W':'L')}</div></div>`;
+  const byes = s.playoffs.length && st.filter(r=>r.playoff && r.seed && !s.playoffs.filter(g=>g.week===weeks[0].week).some(g=>g.a.team===r.team||g.b.team===r.team));
+  const bracketHTML = weeks.length ? `<div class="bracket" style="grid-template-columns:repeat(${weeks.length},minmax(240px,1fr))">${weeks.map((w,i)=>`<div class="round"><h4>${esc(w.week)} · ${roundName(w)}</h4>
+      ${i===0&&byes&&byes.length&&roundName(w)==='Quarterfinals'?`<div class="game"><div class="gl"><span>First-round bye</span></div>${byes.slice().sort((a,b)=>a.seed-b.seed).map(r=>`<div class="side"><div class="sd">#${r.seed}</div><div class="st"><b>${esc(r.team)}</b><span>${r.manager?esc(r.manager):'Unknown'}</span></div><div class="sc muted">bye</div></div>`).join('')}</div>`:''}
+      ${w.games.slice().sort((a,b)=>{const o={'Final':0,'Semifinal':1,'Quarterfinal':1,'3rd Place':2,'5th Place':3};return (o[a.round]??5)-(o[b.round]??5)}).map(g=>`<div class="game ${g.round==='Final'?'final':''}"><div class="gl"><span>${g.round==='Final'?'🏆 Championship':esc(g.round)}</span></div>${side(g.a)}${side(g.b)}</div>`).join('')}</div>`).join('')}</div>` : '';
+  const champion = pod[0];
+  $('#app').innerHTML = `<div class="wrap"><section>${tabs}
+    <div class="card shead"><div><div class="eyebrow">${esc(s.platform)} · ${esc(s.league)}</div><h2 class="disp">${year} Season</h2>
+      <p class="ink2" style="margin:10px 0 0">🏆 <b>${esc(champion.team)}</b> (${champion.manager?mlink(champion.manager):'unknown manager'}) won the title${champion.seed?` as the #${champion.seed} seed`:''} after going ${champion.w}-${champion.l}. ${s.teams} teams, ${nPlay} made the playoffs.</p></div>
+      <div class="podium">${pod.map((r,i)=>`<div class="pod ${['g','s','b'][i]}"><div class="pl">${['Champion','Runner-up','3rd place'][i]}</div><div class="tm">${esc(r.team)}</div><div class="mg">${r.manager?mlink(r.manager):'Unknown'} · ${r.w}-${r.l}</div></div>`).join('')}</div>
+    </div>
+    <div class="subtabs" id="stabs"><button class="on" data-t="st">Final standings</button>${weeks.length?'<button data-t="po">Playoff bracket</button>':''}</div>
+    <div id="pane-st" class="card scroll"><table class="tbl"><thead><tr><th>Final</th><th>Team</th><th>Manager</th><th class="n">Record</th>${hasPF?'<th class="n">Points for</th><th class="n hide-sm">Points against</th>':''}<th class="n hide-sm">Seed</th></tr></thead>
+      <tbody>${st.map(r=>`<tr class="${r.rank===1?'p1':''} ${r.rank===nPlay?'cut':''}"><td><span class="rk ${r.rank===1?'g':r.rank===2?'s':r.rank===3?'b':''}">${r.rank}</span></td>
+        <td><b>${esc(r.team)}</b></td><td>${r.manager?mlink(r.manager)+(M[r.manager]&&!M[r.manager].current?' <span class="tag leg">Legend</span>':''):(year===2012?'<span class="muted">Unknown</span>':'<span class="muted">Hidden</span>')}</td>
+        <td class="n">${r.w}-${r.l}${r.t?'-'+r.t:''}</td>${hasPF?`<td class="n">${r.pf.toFixed(2)}</td><td class="n hide-sm">${r.pa.toFixed(2)}</td>`:''}<td class="n hide-sm">${r.seed?'#'+r.seed:(r.playoff?'✓':'–')}</td></tr>`).join('')}</tbody></table>
+      <div class="note">${s.note?esc(s.note)+' ':''}Dashed line = last playoff spot. Ranks are final finishes after the playoffs and placement games.</div></div>
+    <div id="pane-po" class="card" style="display:none">${bracketHTML}${year===2012?'<div class="note">ESPN emails show who won each 2012 playoff round, but the scores spanned several weeks, so only winners are shown.</div>':''}</div>
+  </section></div>`;
+  document.querySelectorAll('#stabs button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#stabs button').forEach(x=>x.classList.toggle('on',x===b));
+    $('#pane-st').style.display=b.dataset.t==='st'?'':'none'; $('#pane-po').style.display=b.dataset.t==='po'?'':'none';
+  });
+}
+
+/* ---------------- MANAGERS ---------------- */
+let mgrFilter='all', mgrSort={k:'hof',d:-1};
+function managersPage(){
+  const cols=[['name','Manager',0],['status','',0],['hof','HOF pts',1],['titles','Titles',1],['runnerUps','2nd',1],['numSeasons','Seasons',1],['playoffs','Playoffs',1],['avgFinish','Avg finish',1],['winPct','Win %',1],['ppg','Pts / season',1]];
+  const val=(m,k)=>k==='titles'||k==='runnerUps'?m[k].length:k==='status'?(m.current?1:0):m[k];
+  let list=D.managers.filter(m=>m.numSeasons||m.current);
+  if(mgrFilter==='cur') list=list.filter(m=>m.current); if(mgrFilter==='former') list=list.filter(m=>!m.current);
+  list.sort((a,b)=>{let x=val(a,mgrSort.k),y=val(b,mgrSort.k); if(x==null) return 1; if(y==null) return -1; if(typeof x==='string') return mgrSort.d*x.localeCompare(y); return mgrSort.d*(x-y)||b.hof-a.hof;});
+  $('#app').innerHTML=`<div class="wrap"><section>
+    <div class="sh"><div><h2 class="disp">Managers</h2><p>Career stats for everyone who has played since 2012. Click a column to sort, or a row to open a manager's profile.</p></div>
+    <div class="filters" id="mf"><button data-f="all">All</button><button data-f="cur">Current</button><button data-f="former">Legends</button></div></div>
+    <div class="card scroll"><table class="tbl"><thead><tr>${cols.map(c=>`<th class="s ${c[2]?'n':''} ${mgrSort.k===c[0]?'sorted':''}" data-k="${c[0]}">${c[1]}${mgrSort.k===c[0]?(mgrSort.d<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead>
+    <tbody>${list.map(m=>`<tr class="click" onclick="location.hash='#/manager/${encodeURIComponent(m.name)}'"><td><b>${esc(m.name)}</b></td><td>${m.rookie?'<span class="tag act">Rookie</span>':statusTag(m)}</td>
+      <td class="n"><b>${m.hof}</b></td><td class="n">${m.titles.length?'🏆'.repeat(m.titles.length):'–'}</td><td class="n">${m.runnerUps.length||'–'}</td><td class="n">${m.numSeasons}</td><td class="n">${m.playoffs}</td>
+      <td class="n">${m.avgFinish??'–'}</td><td class="n">${m.winPct!=null?(m.winPct*100).toFixed(1)+'%':'–'}</td><td class="n">${m.ppg?m.ppg.toLocaleString(undefined,{maximumFractionDigits:0}):'–'}</td></tr>`).join('')}</tbody></table></div>
+    <p class="method">HOF points: 15 for a title, 10 for 2nd, 7 for 3rd, 5 for 4th, 3 for 5th and 2 for 6th. Avg finish is the average final placing. Points per season counts Yahoo seasons only, since the 2012 ESPN emails didn't include points.</p>
+  </section></div>`;
+  document.querySelectorAll('#mf button').forEach(b=>{b.classList.toggle('on',b.dataset.f===mgrFilter); b.onclick=()=>{mgrFilter=b.dataset.f; managersPage();}});
+  document.querySelectorAll('th.s').forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(mgrSort.k===k) mgrSort.d*=-1; else mgrSort={k,d:(k==='name'||k==='avgFinish')?1:-1}; managersPage();});
+}
+
+function managerPage(name){
+  const m=M[name]; if(!m){ location.hash='#/managers'; return; }
+  const lr=liveRow(name);
+  const fin=m.finishes.slice().sort((a,b)=>a.year-b.year);
+  const W=760,H=240,pl=36,pr=14,pt=14,pb=28, y0=2012,y1=2025;
+  const X=y=>pl+(y-y0)*(W-pl-pr)/(y1-y0), Y=r=>pt+(r-1)*(H-pt-pb)/11;
+  let path='',prev=null; fin.forEach(f=>{path+=(prev&&f.year===prev+1?'L':'M')+X(f.year).toFixed(1)+','+Y(f.rank).toFixed(1)+' '; prev=f.year;});
+  const grid=[1,3,6,9,12].map(r=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(r)}" y2="${Y(r)}" stroke="#263146" stroke-width="1" ${r===6?'stroke-dasharray="4 4"':''}/><text x="${pl-8}" y="${Y(r)+4}" text-anchor="end" font-size="11" fill="#7f8899">${ord(r)}</text>`).join('');
+  const xt=[];for(let y=y0;y<=y1;y++) xt.push(`<text x="${X(y)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#7f8899">'${String(y).slice(2)}</text>`);
+  const pts=fin.map(f=>`<g class="pt" data-y="${f.year}"><circle cx="${X(f.year)}" cy="${Y(f.rank)}" r="14" fill="transparent"/><circle cx="${X(f.year)}" cy="${Y(f.rank)}" r="${f.rank===1?7:5}" fill="${f.rank===1?'#f3d27a':'#d9ad45'}" stroke="#141b28" stroke-width="2"/>${f.rank===1?`<text x="${X(f.year)}" y="${Y(f.rank)-12}" text-anchor="middle" font-size="13">🏆</text>`:''}</g>`).join('');
+  const rows=fin.slice().reverse().map(f=>{const s=byYear[f.year];const r=s.standings.find(x=>x.team===f.team);return `<tr class="click ${f.rank===1?'p1':''}" onclick="location.hash='#/season/${f.year}'"><td>${f.year}</td><td><b>${esc(f.team)}</b><div class="muted" style="font-size:12px">${esc(s.league)}</div></td><td class="n"><span class="rk ${f.rank===1?'g':f.rank===2?'s':f.rank===3?'b':''}">${f.rank}</span><span class="muted">/${f.of}</span></td><td class="n">${r.w}-${r.l}</td><td class="n hide-sm">${r.pf!=null?r.pf.toFixed(2):'–'}</td><td class="hide-sm">${r.rank===1?'<span class="tag gold">Champion</span>':r.rank===2?'<span class="tag mute">Runner-up</span>':r.playoff?'<span class="tag mute">Playoffs</span>':r.rank===f.of?'<span class="tag red">Last place</span>':''}</td></tr>`}).join('');
+  const blurb = m.name==='Charl' ? 'Charter member since 2012 and still hunting for his first ring.' :
+     m.titles.length>=3 ? 'The only three-time champion in league history.' :
+     m.rookie ? 'First season in the league. Welcome to the throne room.' :
+     !m.current && m.titles.length ? 'A former member whose name is on the wall forever.' : '';
+  $('#app').innerHTML=`<div class="wrap"><section>
+    <div class="sh" style="margin-bottom:12px"><a class="more" href="#/managers">← All managers</a></div>
+    <div class="card prof"><div class="av ${m.titles.length?'champ1':''}">${initials(m.name)}</div>
+      <div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${m.rookie?'<span class="tag act">Rookie</span>':statusTag(m)} ${m.titles.map(y=>`<span class="troph">🏆 ${y}</span>`).join('')}</div>
+        <h2 class="disp" style="margin-top:8px">${esc(m.name)}</h2><div class="ink2">${m.numSeasons?`${m.numSeasons} season${m.numSeasons>1?'s':''} · ${m.first}–${m.last}`:'Joined in 2026'}${blurb?' · '+blurb:''}</div></div>
+      ${lr?`<div class="now" style="font-size:14px">2026: <b>${ord(lr.rank)}</b> · ${lr.w}-${lr.l}</div>`:''}</div>
+    ${m.numSeasons?`<div class="bigkv">
+      <div class="f"><b>${m.titles.length}</b><span>titles</span></div><div class="f"><b>${m.runnerUps.length}</b><span>runner-ups</span></div>
+      <div class="f"><b>${m.playoffs}</b><span>playoff trips</span></div><div class="f"><b>${m.hof}</b><span>HOF pts (#${hofRank[m.name]})</span></div>
+      <div class="f"><b>${m.avgFinish}</b><span>avg finish</span></div><div class="f"><b>${m.w}-${m.l}</b><span>regular season</span></div></div>
+    <div class="card chartbox" style="margin-top:14px"><h3>Final finish by season</h3><div class="muted" style="font-size:12.5px">1st at the top. The dashed line is the 6th-place playoff line. Gaps are seasons not played or hidden.</div>
+      <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin-top:8px" id="fch">${grid}${xt.join('')}<path d="${path}" fill="none" stroke="#d9ad45" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${pts}</svg></div>
+    <div class="card scroll" style="margin-top:14px"><table class="tbl"><thead><tr><th>Year</th><th>Team</th><th class="n">Finish</th><th class="n">Record</th><th class="n hide-sm">Points</th><th class="hide-sm"></th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
+  </section></div>`;
+  const tip=$('#tip');
+  document.querySelectorAll('#fch .pt').forEach(g=>{
+    g.onmousemove=e=>{const f=fin.find(x=>x.year==g.dataset.y);tip.innerHTML=`<b>${f.year}</b> · ${ord(f.rank)} of ${f.of}<br>${esc(f.team)}`;tip.style.opacity=1;tip.style.left=(e.pageX+14)+'px';tip.style.top=(e.pageY-12)+'px';};
+    g.onmouseleave=()=>tip.style.opacity=0; g.style.cursor='pointer'; g.onclick=()=>location.hash='#/season/'+g.dataset.y;
+  });
+}
+
+/* ---------------- RECORDS ---------------- */
+function recordsPage(){
+  const rows=[]; D.seasons.forEach(s=>s.standings.forEach(r=>rows.push({...r,year:s.year,league:s.league})));
+  const yr=rows.filter(r=>r.pf!=null);
+  const games=[]; D.seasons.forEach(s=>s.playoffs.forEach(g=>{[g.a,g.b].forEach((sd,i)=>{const o=i?g.a:g.b; if(sd.score!=null) games.push({year:s.year,round:g.round,team:sd.team,mgr:sd.manager,score:sd.score,opp:o.team,oppScore:o.score,win:sd.win});});}));
+  const champGames=[]; D.seasons.forEach(s=>s.playoffs.filter(g=>g.round==='Final'&&g.a.score!=null).forEach(g=>{const w=g.a.win?g.a:g.b,l=g.a.win?g.b:g.a;champGames.push({year:s.year,w,l,margin:w.score-l.score});}));
+  const tbl=(title,sub,head,list)=>`<div class="card scroll"><div style="padding:16px 16px 4px"><h3 style="margin:0;font-size:16px">${title}</h3><div class="muted" style="font-size:12.5px">${sub}</div></div><table class="tbl"><thead><tr>${head.map(h=>`<th class="${h[1]?'n':''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${list}</tbody></table></div>`;
+  const topPF=yr.slice().sort((a,b)=>b.pf-a.pf).slice(0,6).map((r,i)=>`<tr class="click" onclick="location.hash='#/season/${r.year}'"><td><span class="rk ${i===0?'g':''}">${i+1}</span></td><td>${mlink(r.manager)}</td><td>${esc(r.team)} <span class="muted">'${String(r.year).slice(2)}</span></td><td class="n"><b>${r.pf.toFixed(2)}</b></td><td class="n">${ord(r.rank)}</td></tr>`).join('');
+  const topRec=rows.slice().sort((a,b)=>(b.w/(b.w+b.l))-(a.w/(a.w+a.l))||b.w-a.w).slice(0,6).map((r,i)=>`<tr class="click" onclick="location.hash='#/season/${r.year}'"><td><span class="rk ${i===0?'g':''}">${i+1}</span></td><td>${mlink(r.manager)}</td><td>${esc(r.team)} <span class="muted">'${String(r.year).slice(2)}</span></td><td class="n"><b>${r.w}-${r.l}</b></td><td class="n">${r.rank===1?'🏆':ord(r.rank)}</td></tr>`).join('');
+  const topG=games.slice().sort((a,b)=>b.score-a.score).slice(0,6).map((g,i)=>`<tr class="click" onclick="location.hash='#/season/${g.year}'"><td><span class="rk ${i===0?'g':''}">${i+1}</span></td><td>${mlink(g.mgr)}</td><td>${g.year} ${esc(g.round)}<div class="muted" style="font-size:12px">vs ${esc(g.opp)} (${g.oppScore.toFixed(2)})</div></td><td class="n"><b>${g.score.toFixed(2)}</b></td><td class="n">${g.win?'W':'L'}</td></tr>`).join('');
+  const blow=champGames.slice().sort((a,b)=>b.margin-a.margin);
+  const finals=blow.map(c=>`<tr class="click" onclick="location.hash='#/season/${c.year}'"><td>${c.year}</td><td>${mlink(c.w.manager)} <span class="muted">${c.w.score.toFixed(2)}</span></td><td>${c.l.manager?mlink(c.l.manager):'<span class="muted">Unknown</span>'} <span class="muted">${c.l.score.toFixed(2)}</span></td><td class="n"><b>${c.margin.toFixed(2)}</b></td></tr>`).join('');
+  const bottom=yr.slice().sort((a,b)=>a.pf-b.pf).slice(0,5).map((r,i)=>`<tr class="click" onclick="location.hash='#/season/${r.year}'"><td><span class="rk">${i+1}</span></td><td>${mlink(r.manager)}</td><td>${esc(r.team)} <span class="muted">'${String(r.year).slice(2)}</span></td><td class="n"><b>${r.pf.toFixed(2)}</b></td><td class="n">${r.w}-${r.l}</td></tr>`).join('');
+  $('#app').innerHTML=`<div class="wrap"><section>
+    <div class="sh"><div><h2 class="disp">Superlatives</h2><p>Bragging rights and roast material from 14 seasons.</p></div></div>
+    <div class="grid g4">${D.superlatives.map(supCard).join('')}</div></section>
+    <section><div class="sh"><div><h2 class="disp">Record Book</h2><p>Single-season and playoff records. Point totals cover Yahoo seasons (2013–2025). 2018 was a 10-team league with higher-scoring settings.</p></div></div>
+    <div class="grid g2">
+      ${tbl('Most points in a season','Regular season, points for',[['#'],['Manager'],['Team'],['PF',1],['Finish',1]],topPF)}
+      ${tbl('Best regular-season records','By win percentage',[['#'],['Manager'],['Team'],['Record',1],['Finish',1]],topRec)}
+      ${tbl('Biggest playoff performances','Single-game playoff scores',[['#'],['Manager'],['Game'],['Score',1],['',1]],topG)}
+      ${tbl('Championship games','Sorted by margin of victory',[['Year'],['Winner'],['Runner-up'],['Margin',1]],finals)}
+      ${tbl('The basement','Fewest points in a season',[['#'],['Manager'],['Team'],['PF',1],['Record',1]],bottom)}
+    </div></section></div>`;
+}
+
+/* ---------------- ROUTER ---------------- */
+function route(){
+  const h=location.hash.replace(/^#\/?/,''); const [p,arg]=h.split('/');
+  window.scrollTo(0,0); $('#tip').style.opacity=0;
+  if(p==='seasons'||p==='season'){setNav('seasons');seasonPage(arg||2026);}
+  else if(p==='managers'){setNav('managers');managersPage();}
+  else if(p==='manager'){setNav('managers');managerPage(decodeURIComponent(arg||''));}
+  else if(p==='records'){setNav('records');recordsPage();}
+  else {setNav('home');home();}
+}
+window.addEventListener('hashchange',route); route();
+</script>
+</body>
+</html>
